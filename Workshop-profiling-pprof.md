@@ -25,3 +25,30 @@ Endpoint | Description
 /debug/pprof/allocs | Memory allocation samples
 /debug/pprof/trace | Execution trace
 
+
+## Example with net/http package
+```
+package main
+
+import (
+	"fmt"
+	"log"
+	"net/http"
+
+	// This import registers pprof handlers with DefaultServeMux
+	_ "net/http/pprof"
+)
+
+func main() {
+	// Your application routes
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, "Hello, World!")
+	})
+
+	// Start the server - pprof endpoints are now available at /debug/pprof/
+	log.Println("Server starting on :8080")
+	log.Println("pprof available at http://localhost:8080/debug/pprof/")
+	log.Fatal(http.ListenAndServe(":8080", nil))
+}
+```
+
