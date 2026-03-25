@@ -195,9 +195,6 @@ Showing top 10 nodes out of 46
 # View source code with allocation annotations
 (pprof) list main.MemoryLeak
 
-# Show allocation sizes
-(pprof) alloc_space
-
 # Visualize memory in browser
 (pprof) web
 ```
@@ -237,6 +234,34 @@ More commands
 (pprof) pdf > cpu_profile.pdf
 ```
 
+Example code with CPU issue !!
+```
+
+```
+
+Try with pprof
+```
+curl http://localhost:8080/cpu-spike
+
+# Start with 30 seconds
+go tool pprof http://localhost:8080/debug/pprof/profile
+
+# Top
+(pprof) top
+
+Showing top 10 nodes out of 35
+      flat  flat%   sum%        cum   cum%
+    41.05s 48.63% 48.63%     41.76s 49.47%  main.CPUSpike (inline)
+
+# View source code with allocation annotations
+(pprof)list main.CPUSpike
+
+# Show web visualization (opens in browser)
+(pprof) web
+
+# Generate a PDF report
+(pprof) pdf > cpu_profile.pdf
+```
 
 ## Capture Goroutine profiles
 ```
