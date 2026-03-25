@@ -1,4 +1,4 @@
-# Workshop :: Profiling pprof
+# Workshop :: Profiling pprof (Performance profiles)
 
 ## Introduction to [pprof](https://pkg.go.dev/net/http/pprof)
 * pprof is a tool for visualization and analysis of profiling data
