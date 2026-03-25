@@ -11,3 +11,17 @@
 * Where is memory being allocated?
 * Are there goroutine leaks?
 * What's causing blocking or contention?
+
+## List of endpoints of pprof
+Endpoint | Description
+-- | --
+/debug/pprof/ | Index page listing available profiles
+/debug/pprof/profile | CPU profile (30-second sample by default)
+/debug/pprof/heap | Heap memory profile
+/debug/pprof/goroutine | Goroutine stack traces
+/debug/pprof/block | Block profile (requires enabling)
+/debug/pprof/mutex | Mutex contention profile (requires enabling)
+/debug/pprof/threadcreate | Thread creation profile
+/debug/pprof/allocs | Memory allocation samples
+/debug/pprof/trace | Execution trace
+
