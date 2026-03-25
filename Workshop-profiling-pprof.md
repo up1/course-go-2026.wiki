@@ -91,3 +91,33 @@ func main() {
 Access to endpoint
 * http://localhost:8080/debug/pprof/
 
+
+## Capture Memory/Heap profiles
+* Memory allocations
+
+```
+# Interactive analysis of current heap allocations
+$go tool pprof http://localhost:8080/debug/pprof/heap
+
+# Show allocations since program start (useful for finding leaks)
+$go tool pprof http://localhost:8080/debug/pprof/allocs
+
+# Download heap profile for offline analysis
+$curl -o heap.prof http://localhost:8080/debug/pprof/heap
+```
+
+Heap profile types
+```
+# Show memory currently in use (default)
+(pprof) top -inuse_space
+
+# Show total allocations since program start
+(pprof) top -alloc_space
+
+# Show by number of objects instead of bytes
+(pprof) top -inuse_objects
+(pprof) top -alloc_objects
+```
+
+
+## Capture CPU profiles
