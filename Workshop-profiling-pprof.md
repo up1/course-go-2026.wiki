@@ -178,6 +178,10 @@ $go run main.go
 # Call endpoint
 $curl http://localhost:8080/memory-leak
 
+# Load testing with https://github.com/tsliwowicz/go-wrk
+$go-wrk -c 10  -d 10 http://localhost:8080/memory-leak
+
+
 # Show allocations since program start (useful for finding leaks)
 $go tool pprof http://localhost:8080/debug/pprof/allocs
 
@@ -196,9 +200,7 @@ Showing top 10 nodes out of 46
 
 # Visualize memory in browser
 (pprof) web
-
 ```
-
 
 
 ## Capture CPU profiles
