@@ -216,6 +216,27 @@ curl -o cpu.prof http://localhost:8080/debug/pprof/profile?seconds=30
 go tool pprof cpu.prof
 ```
 
+More commands
+```
+# Show top functions sorted by cumulative time
+(pprof) top -cum
+
+# Display source code with time annotations for a specific function
+(pprof) list main.processData
+
+# Show call graph in text format
+(pprof) tree
+
+# Filter to specific package or function
+(pprof) top -cum main
+
+# Show web visualization (opens in browser)
+(pprof) web
+
+# Generate a PDF report
+(pprof) pdf > cpu_profile.pdf
+```
+
 
 ## Capture Goroutine profiles
 ```
