@@ -204,3 +204,26 @@ Showing top 10 nodes out of 46
 
 
 ## Capture CPU profiles
+```
+# Capture a 30-second CPU profile from a running server
+go tool pprof http://localhost:8080/debug/pprof/profile
+
+# Capture a custom duration profile (60 seconds)
+go tool pprof http://localhost:8080/debug/pprof/profile?seconds=60
+
+# Save profile to a file for later analysis
+curl -o cpu.prof http://localhost:8080/debug/pprof/profile?seconds=30
+go tool pprof cpu.prof
+```
+
+
+## Capture Goroutine profiles
+```
+# Get human-readable goroutine dump
+$curl http://localhost:8080/debug/pprof/goroutine?debug=1
+
+# Output shows goroutine states:
+# goroutine 42 [chan receive]:  <- blocked on channel
+# goroutine 43 [select]:        <- blocked in select
+# goroutine 44 [IO wait]:       <- waiting for I/O
+```
