@@ -267,7 +267,18 @@ Showing top 10 nodes out of 35
 ```
 # Get human-readable goroutine dump
 $curl http://localhost:8080/debug/pprof/goroutine?debug=1
+```
 
+## Visualize in web
+```
+# Start web UI for CPU profile
+go tool pprof -http=:9090 http://localhost:8080/debug/pprof/profile
+
+# Start web UI for heap profile
+go tool pprof -http=:9090 http://localhost:8080/debug/pprof/heap
+
+# Start web UI for a saved profile
+go tool pprof -http=:9090 cpu.prof
 ```
 
 
