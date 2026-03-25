@@ -265,8 +265,10 @@ Showing top 10 nodes out of 35
 
 ## Capture Goroutine profiles
 ```
+curl http://localhost:8080/goroutine
+
 # Get human-readable goroutine dump
-$curl http://localhost:8080/debug/pprof/goroutine?debug=1
+curl http://localhost:8080/debug/pprof/goroutine?debug=1
 ```
 
 ## Visualize in web
