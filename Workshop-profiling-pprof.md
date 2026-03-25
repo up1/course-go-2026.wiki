@@ -1,6 +1,6 @@
 # Workshop :: Profiling pprof
 
-## Introduction to pprof
+## Introduction to [pprof](https://pkg.go.dev/net/http/pprof)
 * pprof is a tool for visualization and analysis of profiling data
   * runtime/pprof: For writing profiling data to files in standalone applications
   * net/http/pprof: For exposing profiling endpoints over HTTP in web applications
