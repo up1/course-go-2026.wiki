@@ -273,3 +273,7 @@ $curl http://localhost:8080/debug/pprof/goroutine?debug=1
 # goroutine 43 [select]:        <- blocked in select
 # goroutine 44 [IO wait]:       <- waiting for I/O
 ```
+
+
+## Reference websites
+* https://dev.to/dvorlandi/go-profilling-using-pprof-93i
