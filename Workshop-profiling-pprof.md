@@ -268,10 +268,6 @@ Showing top 10 nodes out of 35
 # Get human-readable goroutine dump
 $curl http://localhost:8080/debug/pprof/goroutine?debug=1
 
-# Output shows goroutine states:
-# goroutine 42 [chan receive]:  <- blocked on channel
-# goroutine 43 [select]:        <- blocked in select
-# goroutine 44 [IO wait]:       <- waiting for I/O
 ```
 
 
