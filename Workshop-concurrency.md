@@ -1,4 +1,4 @@
-# Workshop concurrency with Go
+# Workshop concurrency
 * Goroutine
 * Channel
 
