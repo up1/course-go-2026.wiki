@@ -200,5 +200,19 @@ func createTables(db *sql.DB) error {
 }
 ```
 
+Create database connection in file `main.go`
+```
+dbPath := os.Getenv("DB_PATH")
+if dbPath == "" {
+	dbPath = "products.db"
+}
+
+db, err := database.NewDB(dbPath)
+if err != nil {
+	log.Fatalf("Failed to initialize database: %v", err)
+}
+defer db.Close()
+```
+
 
 
