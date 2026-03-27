@@ -91,6 +91,69 @@ Testing URLs
 * curl http://localhost:8080/ping
 * curl http://localhost:8080/ping2
 
+## 5. API Testing with Go and Gin
+* [net/httptest](https://pkg.go.dev/net/http/httptest)
+* [Gin testing](https://gin-gonic.com/en/docs/testing/)
+
+Create file `ping_integration_test.go`
+```
+//go:build integration
+
+package api_test
+
+import (
+	"api"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+
+	"github.com/gin-gonic/gin"
+)
+
+func TestPingHandler(t *testing.T) {
+	// Create a test router
+	gin.SetMode(gin.TestMode)
+	router := gin.New()
+
+	// Define the data to be used in the handler
+	data := "hello test"
+
+	// Register the PingHandler with the test router
+	router.GET("/ping", api.PingHandler(data))
+
+	// Create a test HTTP request to the /ping endpoint
+	req, err := http.NewRequest("GET", "/ping", nil)
+	if err != nil {
+		t.Fatalf("could not create request: %v", err)
+	}
+
+	// Create a ResponseRecorder to capture the response
+	w := httptest.NewRecorder()
+
+	// Serve the HTTP request
+	router.ServeHTTP(w, req)
+
+	// Check if the status code is 200 OK
+	if w.Code != http.StatusOK {
+		t.Errorf("expected status 200 OK, got %d", w.Code)
+	}
+
+	// Check if the response body is json with the expected message
+	expectedBody := `{"message":"hello test2"}`
+	if w.Body.String() != expectedBody {
+		t.Errorf("expected body %s, got %s", expectedBody, w.Body.String())
+	}
+}
+```
+
+Run test
+```
+# Run test
+$go test ./... -v
+
+# Run integration test
+$go test -tags=integration ./... -v
+```
 
 
 
