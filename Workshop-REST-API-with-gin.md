@@ -1,0 +1,96 @@
+# Workshop REST API with gin
+* [Gin web framework](https://gin-gonic.com/)
+* Prometheus
+* Testing
+
+## 1. Create project
+```
+$go mod init api
+```
+
+## 2. Create file `cmd/main.go`
+```
+package main
+
+import (
+	"api"
+	"log"
+
+	"github.com/gin-gonic/gin"
+	ginprometheus "github.com/zsais/go-gin-prometheus"
+)
+
+func main() {
+	// Create a Gin router with default middleware (logger and recovery)
+	r := gin.Default()
+
+	// NewWithConfig is the recommended way to initialize the middleware
+	p := ginprometheus.NewWithConfig(ginprometheus.Config{
+		Subsystem: "gin",
+	})
+	p.Use(r)
+
+	data := "hello"
+
+	// Define a simple GET endpoint
+	r.GET("/ping", api.PingHandler(data))
+
+	env := api.NewEnv(data)
+	r.GET("/ping2", env.Ping2Handler)
+	if err := r.Run(); err != nil {
+		log.Fatalf("failed to run server: %v", err)
+	}
+}
+```
+
+## 3. Create file `ping.go`
+* PingHandler
+* Ping2Handler
+
+```
+package api
+
+import (
+	"net/http"
+
+	"github.com/gin-gonic/gin"
+)
+
+type env struct {
+	data string
+}
+
+func NewEnv(data string) *env {
+	return &env{data: data}
+}
+
+func (e *env) Ping2Handler(c *gin.Context) {
+	c.JSON(http.StatusOK, gin.H{
+		"message": e.data,
+	})
+}
+
+func PingHandler(data string) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{
+			"message": data,
+		})
+	}
+}
+```
+
+## 4. Run
+```
+$go mod tidy
+$go fmt
+
+$go run cmd/main.go
+```
+
+Testing URLs
+* curl http://localhost:8080/ping
+* curl http://localhost:8080/ping2
+
+
+
+
