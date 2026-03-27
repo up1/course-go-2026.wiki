@@ -291,5 +291,17 @@ func isUniqueConstraintError(err error) bool {
 }
 ```
 
+## 7. Testing with SQLite
+```
+
+# Initial In-memory database
+db, err := database.NewDB(":memory:")
+if err != nil {
+	t.Fatalf("Failed to initialize database: %v", err)
+}
+t.Cleanup(func() { db.Close() })
+
+```
+
 
 
